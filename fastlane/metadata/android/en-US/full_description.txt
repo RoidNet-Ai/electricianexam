@@ -1,0 +1,36 @@
+⚡ Electrician Exam Prep 2027 - Pass the Journeyman NEC Exam
+
+The journeyman electrician exam is open-book, timed, and unforgiving if you cannot find Code rules fast. This app drills exactly that: 94 original NEC practice questions with explanations and article references, timed mock exams that pass at 70%, the tables examiners love, and the calculations that show up every cycle. No account, no sign-up, works fully offline.
+
+✅ 94 original practice questions across six exam topics: wiring & protection, wiring methods, grounding & bonding, load calculations, motors & HVAC, theory & special locations
+✅ Every question explained, with its NEC article reference (210, 240, 250, 220, 430 and more)
+✅ Error notebook: missed questions come back until you get them right
+✅ Timed mock exams: 25 questions in 60 minutes, pass at 70%, per-topic breakdown, full history
+✅ NEC quick reference: Table 310.16 ampacities, standard breaker ratings, GFCI locations, EGC/GEC sizing, box fill, burial depths, service-drop clearances, dwelling load figures, motor percentages
+✅ Electrical tools: voltage drop (single and three phase), conductor and breaker picker with the 125% continuous rule, dwelling service load estimator
+✅ English and Arabic, full right-to-left layout
+✅ Study guide: exam format, what is tested, edition advice, and a plan that works
+
+📖 Built for the Open-Book Exam
+
+Journeyman questions ask you to find and apply a rule, not recite it. Every explanation here names its NEC article, so the same lookup skill you build in practice is the one you use on test day.
+
+🔢 Calculation Questions, Machine-Checked
+
+Voltage drop, box fill, dwelling demand (Table 220.45), range demand (Table 220.55), motor sizing at 125%/250% - the app's own test suite re-verifies every arithmetic fact in the bank, so the number you memorize is the number the Code gives.
+
+🗂️ Written to Survive Edition Changes
+
+Questions cite the 2023 NEC and stick to rules stable across cycles; the Guide tells you how to confirm which edition your board tests. NFPA published the 2026 edition - your candidate bulletin decides which one matters for you.
+
+🔒 Private by Design
+
+Your progress, error notebook and exam history never leave your phone. There is no account, no cloud sync, and nothing to sell. Share a mock result only when you choose to (Pro).
+
+💡 Tips
+
+Clear your error notebook topic by topic, then take mocks until you pass three in a row above 80%. Read the explanations even on questions you got right - the reference is the point.
+
+This app provides educational practice only and is not legal or engineering advice. NEC is copyrighted by NFPA; this app contains original explanations and never reproduces Code text. Licensing requirements vary - confirm hours, edition and exam format with your state or local board.
+
+For support and inquiries: info@roidnet.com

@@ -1,0 +1,31 @@
+name: Screenshots (render real app screens)
+
+# Manual only: renders the real app UI (English + Arabic) at 1290x2796 and
+# uploads the PNGs as a workflow artifact. No secrets needed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Noto fonts (stand-in for the system font)
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Render screenshots
+        env:
+          STORE_SHOTS: '1'
+        run: flutter test test/store_screenshots_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-shots
+          path: build/store_shots/

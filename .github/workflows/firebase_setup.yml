@@ -1,0 +1,109 @@
+name: Firebase setup (register app, fetch configs)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  firebase:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_PROJECT: roidnet-ai
+      ANDROID_PACKAGE: com.roidnet.sourdoughstarter
+      IOS_BUNDLE: com.roidnet.sourdoughstarter
+      APP_NAME: TDEE & Macro Calculator
+    steps:
+      - uses: actions/checkout@v4
+      - name: Register apps and fetch configs via Firebase Management API
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "$SA_JSON" ]; then
+            echo "MISSING: repo secret FIREBASE_SA_JSON (service account roidnet-ci key, Firebase Admin)."
+            echo "Add it under Settings > Secrets and variables > Actions, then re-run this workflow."
+            exit 1
+          fi
+          KEY="$RUNNER_TEMP/sa.json"
+          umask 077
+          printf '%s' "$SA_JSON" > "$KEY"
+          if ! jq -e . "$KEY" >/dev/null 2>&1; then
+            D=$(printf '%s' "$SA_JSON" | base64 -d 2>/dev/null || true)
+            if printf '%s' "$D" | jq -e .type >/dev/null 2>&1; then printf '%s' "$D" > "$KEY"; else echo "secret is not valid JSON (and not base64 JSON)"; exit 1; fi
+          fi
+          echo "service account: $(jq -r '.client_email' "$KEY")"
+          gcloud auth activate-service-account --key-file="$KEY" >/dev/null 2>&1
+          TOKEN=$(gcloud auth print-access-token --scopes=https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/firebase 2>/dev/null || gcloud auth print-access-token)
+          echo "::add-mask::$TOKEN"
+          API=https://firebase.googleapis.com/v1beta1
+
+          code=$(curl -s -o proj.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT")
+          echo "get project: HTTP $code"
+          [ "$code" = 200 ] || { jq -r '.error.message // "unknown"' proj.json; exit 1; }
+
+          wait_op() {
+            for i in $(seq 1 20); do
+              curl -s -H "Authorization: Bearer $TOKEN" "$API/$1" > op.json
+              [ "$(jq -r '.done // false' op.json)" = true ] && return 0
+              sleep 3
+            done
+            echo "operation did not finish"; exit 1
+          }
+
+          # --- Android app ---
+          code=$(curl -s -o apps.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/androidApps")
+          [ "$code" = 200 ] || { jq -r '.error.message // "unknown"' apps.json; exit 1; }
+          APP=$(jq -r --arg p "$ANDROID_PACKAGE" '[.apps[]? | select(.packageName==$p) | .appId][0] // empty' apps.json)
+          if [ -z "$APP" ]; then
+            echo "android app not registered, creating"
+            code=$(curl -s -o create.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+              -d "{\"packageName\":\"$ANDROID_PACKAGE\",\"displayName\":\"$APP_NAME\"}" "$API/projects/$FIREBASE_PROJECT/androidApps")
+            [ "$code" = 200 ] || { jq -r '.error.message // "unknown"' create.json; exit 1; }
+            wait_op "$(jq -r '.name' create.json)"
+            APP=$(jq -r '.response.appId // empty' op.json)
+          else
+            echo "android app already registered"
+          fi
+          [ -n "$APP" ] || { echo "no android appId"; exit 1; }
+          echo "android appId: $APP"
+          code=$(curl -s -o cfg.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/androidApps/$APP/config")
+          [ "$code" = 200 ] || { jq -r '.error.message // "unknown"' cfg.json; exit 1; }
+          jq -r '.configFileContents' cfg.json | base64 -d > android/app/google-services.json
+          echo "wrote android/app/google-services.json"
+
+          # --- iOS app ---
+          code=$(curl -s -o iosapps.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/iosApps")
+          [ "$code" = 200 ] || { jq -r '.error.message // "unknown"' iosapps.json; exit 1; }
+          IAPP=$(jq -r --arg b "$IOS_BUNDLE" '[.apps[]? | select(.bundleId==$b) | .appId][0] // empty' iosapps.json)
+          if [ -z "$IAPP" ]; then
+            echo "ios app not registered, creating"
+            code=$(curl -s -o create_ios.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+              -d "{\"bundleId\":\"$IOS_BUNDLE\",\"displayName\":\"$APP_NAME\"}" "$API/projects/$FIREBASE_PROJECT/iosApps")
+            [ "$code" = 200 ] || { jq -r '.error.message // "unknown"' create_ios.json; exit 1; }
+            wait_op "$(jq -r '.name' create_ios.json)"
+            IAPP=$(jq -r '.response.appId // empty' op.json)
+          else
+            echo "ios app already registered"
+          fi
+          [ -n "$IAPP" ] || { echo "no ios appId"; exit 1; }
+          echo "ios appId: $IAPP"
+          code=$(curl -s -o icfg.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/iosApps/$IAPP/config")
+          [ "$code" = 200 ] || { jq -r '.error.message // "unknown"' icfg.json; exit 1; }
+          jq -r '.configFileContents' icfg.json | base64 -d > ios/Runner/GoogleService-Info.plist
+          echo "wrote ios/Runner/GoogleService-Info.plist"
+          rm -f "$KEY" proj.json apps.json iosapps.json create*.json op.json cfg.json icfg.json
+
+      - name: Commit config files
+        run: |
+          git config user.name "roidnet-ci"
+          git config user.email "ci@roidnet.com"
+          git add -f android/app/google-services.json ios/Runner/GoogleService-Info.plist
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Firebase config files for $FIREBASE_PROJECT (auto-registered)"
+            git push
+          fi

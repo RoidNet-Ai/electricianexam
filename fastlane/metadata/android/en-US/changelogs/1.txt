@@ -1,0 +1,8 @@
+🎉 Our First Release
+
+✅ 94 original NEC practice questions with explanations and references
+✅ Timed mock exams with per-topic breakdown and history
+✅ NEC quick reference: ampacity, breakers, GFCI, grounding, box fill, burial
+✅ Voltage drop, conductor picker and dwelling load estimator
+✅ English and Arabic, works fully offline
+⭐ Enjoying the app? Your rating helps us grow!
