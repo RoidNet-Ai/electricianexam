@@ -126,6 +126,18 @@ void main() {
         await shoot(lang, 4);
         await tab(4);
         await shoot(lang, 5);
+        ctrl.setTheme('dark');
+        await tab(0);
+        await shoot(lang, 6);
+        await tab(1);
+        await shoot(lang, 7);
+        await tab(2);
+        await shoot(lang, 8);
+        await tab(3);
+        await shoot(lang, 9);
+        await tab(4);
+        await shoot(lang, 10);
+        ctrl.setTheme('system');
       }
     },
   );
