@@ -95,7 +95,7 @@ const stringsEn = <String, String>{
   'guidePlan': 'How to use this app',
   'guidePlanBody': 'Work one topic until you clear your error notebook, then take a timed mock. Repeat until you pass three mocks in a row above 80%. Read every explanation, including for questions you got right - each carries its NEC reference so you can find the rule in the book during the real exam.',
   'guideEdition': 'Which NEC edition?',
-  'guideEditionBody': 'Questions here are written to be stable across editions and cite the 2023 NEC, the edition most boards tested against as this app was written; NFPA has since published the 2026 edition. Your state or local board adopts its own edition - check the candidate bulletin for your exam before test day.',
+  'guideEditionBody': 'Questions here are written to be stable across editions and cite the 2023 NEC, the edition most boards tested against as this app was written; NFPA has since published the 2026 edition. Your state or local board adopts its own edition - check the candidate bulletin for your exam before test day. Some Article 220 load-calculation references (for example 220.12, 220.52, 220.54) use 2020 section numbers; Article 220 was renumbered in 2023, so look up the topic rather than the number.',
   'guideFaq': 'Common questions',
   'faq1q': 'Is this app the actual exam?',
   'faq1a': 'No. These are original practice questions written for this app. They drill the same Code concepts and calculation types, but no real exam questions are (or legally can be) included.',
