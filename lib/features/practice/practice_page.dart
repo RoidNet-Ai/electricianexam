@@ -5,12 +5,18 @@ import '../../core/data/questions_protection.dart';
 import '../../core/data/questions_methods.dart';
 import '../../core/data/questions_grounding_loads.dart';
 import '../../core/data/questions_motors_theory.dart';
+import '../../core/exam/answer_layout.dart';
 import '../../core/exam/exam.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_store.dart';
 
-/// Every question in the bank, in stable order.
-final allQuestions = <Question>[
+/// Every question in the bank, in stable order, with correct answers
+/// spread evenly across the four slots.
+final allQuestions = [
+  for (var i = 0; i < _rawBank.length; i++) _rawBank[i].laidOut(i),
+];
+
+final _rawBank = <Question>[
   ...protectionQuestions,
   ...methodsQuestions,
   ...groundingQuestions,
