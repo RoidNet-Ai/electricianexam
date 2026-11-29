@@ -659,14 +659,14 @@ const loadsQuestions = <Question>[
   Question(
     id: 'l18',
     topic: 'loads',
-    stemEn: 'Under Table 220.42, the lighting-load demand for a dwelling is:',
+    stemEn: 'Under the dwelling lighting demand table (Table 220.45 in NEC 2023, 220.42 in NEC 2020), the lighting-load demand for a dwelling is:',
     stemAr: 'وفق الجدول 220.42، معامل الطلب لحمل الإنارة في المسكن هو:',
     optionsEn: ['25% flat', '100% of everything', 'First 3000 VA at 100%, the remainder up to 120,000 VA at 35%', '50% flat'],
     optionsAr: ['25% ثابتة', '100% من الكل', 'أول 3000 فولت أمبير بنسبة 100% والباقي حتى 120,000 بنسبة 35%', '50% ثابتة'],
     answer: 2,
-    explainEn: 'Table 220.42: dwellings take 100% of the first 3000 VA and 35% of the balance to 120,000 VA.',
+    explainEn: 'Table 220.45 (220.42 in NEC 2020): dwellings take 100% of the first 3000 VA and 35% of the balance to 120,000 VA.',
     explainAr: 'الجدول 220.42: المساكن تأخذ 100% من أول 3000 فولت أمبير و35% من الباقي حتى 120,000.',
-    ref: 'NEC Table 220.42',
+    ref: 'NEC Table 220.45 (2020: 220.42)',
   ),
   Question(
     id: 'l19',

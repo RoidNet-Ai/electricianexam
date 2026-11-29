@@ -206,8 +206,8 @@ const methodsQuestions = <Question>[
   Question(
     id: 'm12',
     topic: 'methods',
-    stemEn: 'More than two current-carrying conductors in one raceway or cable requires:',
-    stemAr: 'أكثر من موصلين ناقلين للتيار في أنبوب أو كابل واحد يتطلب:',
+    stemEn: 'More than three current-carrying conductors in one raceway or cable requires:',
+    stemAr: 'أكثر من ثلاثة موصلات ناقلة للتيار في أنبوب أو كابل واحد يتطلب:',
     optionsEn: ['Nothing extra',
       'Doubling the insulation',
       'Ampacity adjustment per Table 310.15(C)(1)',
