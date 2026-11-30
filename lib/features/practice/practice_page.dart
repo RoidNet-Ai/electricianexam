@@ -1,3 +1,5 @@
+import '../../core/data/questions_fundamentals.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,6 +27,7 @@ final _rawBank = <Question>[
   ...motorsQuestions,
   ...theoryQuestions,
   ...aptitudeQuestions,
+  ...fundamentalsQuestions,
 ];
 
 final _byId = {for (final q in allQuestions) q.id: q};

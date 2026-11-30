@@ -1,3 +1,4 @@
+import 'package:electricianexam/core/data/questions_fundamentals.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:electricianexam/core/data/questions_protection.dart';
 import 'package:electricianexam/core/data/questions_methods.dart';
@@ -16,6 +17,7 @@ void main() {
     ...motorsQuestions,
     ...theoryQuestions,
     ...aptitudeQuestions,
+    ...fundamentalsQuestions,
   ];
 
   test('layout keeps the correct option correct and lists aligned', () {
