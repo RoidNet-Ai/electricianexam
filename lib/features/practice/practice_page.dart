@@ -5,6 +5,7 @@ import '../../core/data/questions_protection.dart';
 import '../../core/data/questions_methods.dart';
 import '../../core/data/questions_grounding_loads.dart';
 import '../../core/data/questions_motors_theory.dart';
+import '../../core/data/questions_aptitude.dart';
 import '../../core/exam/answer_layout.dart';
 import '../../core/exam/exam.dart';
 import '../../core/l10n/strings.dart';
@@ -23,6 +24,7 @@ final _rawBank = <Question>[
   ...loadsQuestions,
   ...motorsQuestions,
   ...theoryQuestions,
+  ...aptitudeQuestions,
 ];
 
 final _byId = {for (final q in allQuestions) q.id: q};

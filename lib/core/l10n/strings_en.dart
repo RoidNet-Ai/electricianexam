@@ -13,7 +13,7 @@ const stringsEn = <String, String>{
 
   // Practice
   'practiceTitle': 'Question bank',
-  'practiceIntro': '{count} original questions across six NEC topics. Wrong answers land in your error notebook until you get them right.',
+  'practiceIntro': '{count} original questions across six NEC topics and an apprenticeship aptitude pack. Wrong answers land in your error notebook until you get them right.',
   'questionsCount': '{count} questions',
   'answeredLine': '{answered} answered · {correct} correct',
   'startTopic': 'Start practice',
@@ -23,6 +23,7 @@ const stringsEn = <String, String>{
   'topic_loads': 'Load calculations',
   'topic_motors': 'Motors & HVAC',
   'topic_theory': 'Theory & special locations',
+  'topic_aptitude': 'Apprenticeship aptitude',
   'questionNofM': 'Question {n} of {total}',
   'nextQuestion': 'Next',
   'finishQuiz': 'See results',
@@ -91,7 +92,7 @@ const stringsEn = <String, String>{
   'guideExam': 'The journeyman exam',
   'guideExamBody': 'Most US states and local boards license journeyman electricians through an open-book exam built on the National Electrical Code. Typical format: 80-100 multiple-choice questions in 3-4 hours, pass at 70-75%. The questions ask you to find and apply a Code rule, not to recite it - speed at navigating the book wins.',
   'guideTopics': 'What is tested',
-  'guideTopicsBody': 'Every outline weights the same core: wiring and protection (Articles 210, 240), wiring methods (Chapter 3), grounding and bonding (Article 250), load calculations (Article 220), motors (Article 430), and general theory. This app\'s six topics mirror that weighting.',
+  'guideTopicsBody': 'Every outline weights the same core: wiring and protection (Articles 210, 240), wiring methods (Chapter 3), grounding and bonding (Article 250), load calculations (Article 220), motors (Article 430), and general theory. This app\'s six code topics mirror that weighting, plus an apprenticeship aptitude pack.',
   'guidePlan': 'How to use this app',
   'guidePlanBody': 'Work one topic until you clear your error notebook, then take a timed mock. Repeat until you pass three mocks in a row above 80%. Read every explanation, including for questions you got right - each carries its NEC reference so you can find the rule in the book during the real exam.',
   'guideEdition': 'Which NEC edition?',

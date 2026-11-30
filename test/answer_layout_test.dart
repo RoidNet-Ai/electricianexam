@@ -3,6 +3,7 @@ import 'package:electricianexam/core/data/questions_protection.dart';
 import 'package:electricianexam/core/data/questions_methods.dart';
 import 'package:electricianexam/core/data/questions_grounding_loads.dart';
 import 'package:electricianexam/core/data/questions_motors_theory.dart';
+import 'package:electricianexam/core/data/questions_aptitude.dart';
 import 'package:electricianexam/core/exam/answer_layout.dart';
 import 'package:electricianexam/features/practice/practice_page.dart';
 
@@ -14,6 +15,7 @@ void main() {
     ...loadsQuestions,
     ...motorsQuestions,
     ...theoryQuestions,
+    ...aptitudeQuestions,
   ];
 
   test('layout keeps the correct option correct and lists aligned', () {

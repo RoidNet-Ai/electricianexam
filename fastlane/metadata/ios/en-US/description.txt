@@ -1,8 +1,8 @@
 ⚡ Electrician Exam Prep 2027 - Pass the Journeyman NEC Exam
 
-The journeyman electrician exam is open-book, timed, and unforgiving if you cannot find Code rules fast. This app drills exactly that: 94 original NEC practice questions with explanations and article references, timed mock exams that pass at 70%, the tables examiners love, and the calculations that show up every cycle. No account, no sign-up, works fully offline.
+The journeyman electrician exam is open-book, timed, and unforgiving if you cannot find Code rules fast. This app drills exactly that: 180 original practice questions with explanations and article references, timed mock exams that pass at 70%, the tables examiners love, and the calculations that show up every cycle. No account, no sign-up, works fully offline.
 
-✅ 94 original practice questions across six exam topics: wiring & protection, wiring methods, grounding & bonding, load calculations, motors & HVAC, theory & special locations
+✅ 180 original practice questions across seven topics: wiring & protection, wiring methods, grounding & bonding, load calculations, motors & HVAC, theory & special locations, apprenticeship aptitude
 ✅ Every question explained, with its NEC article reference (210, 240, 250, 220, 430 and more)
 ✅ Error notebook: missed questions come back until you get them right
 ✅ Timed mock exams: 25 questions in 60 minutes, pass at 70%, per-topic breakdown, full history

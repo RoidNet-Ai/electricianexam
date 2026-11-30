@@ -51,6 +51,7 @@ const topics = <String>[
   'loads', // load calculations and services - NEC 220, 230
   'motors', // motors and HVAC - NEC 430, 440
   'theory', // electrical theory, voltage drop, special locations
+  'aptitude', // apprenticeship aptitude: math, series, reading
 ];
 
 /// One answered question inside a session.

@@ -1,6 +1,6 @@
 Version 1.0
 
-✅ 94 original NEC practice questions with explanations and references
+✅ New apprenticeship aptitude pack; 180 original practice questions with explanations and references
 ✅ Timed mock exams with per-topic breakdown and history
 ✅ NEC quick reference: ampacity, breakers, GFCI, grounding, box fill, burial
 ✅ Voltage drop, conductor picker and dwelling load estimator

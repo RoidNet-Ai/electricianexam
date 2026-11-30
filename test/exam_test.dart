@@ -127,4 +127,33 @@ void main() {
       expect(dwellingLightingVA(2000), 6000);
     });
   });
+
+  group('aptitude answers (machine-verified)', () {
+    String correct(String id) {
+      final q = allQuestions.firstWhere((q) => q.id == id);
+      return q.optionsEn[q.answer];
+    }
+
+    test('arithmetic items', () {
+      expect(correct('a01'), contains('177')); // 500 - 175 - 148
+      expect(correct('a02'), contains('0.375')); // 3/8
+      expect(correct('a03'), contains('4800')); // 240 * 20
+      expect(correct('a04'), contains('6')); // (25 - 7) / 3
+      expect(correct('a05'), contains('135')); // 18 * 7.5
+      expect(correct('a08'), contains('25')); // 10 + 15 series
+      expect(correct('a09'), contains('12')); // 120 / 10
+      expect(correct('a10'), contains('36')); // 0.15 * 240
+      expect(correct('a11'), contains('1/4')); // 3/4 - 1/2
+      expect(correct('a12'), contains('5')); // ceil(47 / 10)
+      expect(correct('a14'), contains('48')); // 12 * 4
+      expect(correct('a18'), contains('84')); // 336 / 4
+      expect(correct('a19'), contains('13')); // sqrt(12^2 + 5^2)
+    });
+
+    test('series items', () {
+      expect(correct('a06'), contains('36')); // squares
+      expect(correct('a07'), contains('48')); // doubling
+      expect(correct('a13'), contains('1')); // divide by 3
+    });
+  });
 }
