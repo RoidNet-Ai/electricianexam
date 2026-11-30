@@ -10,7 +10,14 @@ Journeyman electrician exam prep: 200 original practice questions (160 existing 
 ## Content integrity
 - All 200 questions are original writing. Existing code items name NEC articles without reproducing Code text. Aptitude items are original arithmetic and reading practice; the 20 new fundamentals items cite the fetched DOE handbook.
 - Numeric facts (ampacity Table 310.16, standard OCPD ratings 240.6(A), dwelling demand Table 220.45, K=12.9 circular-mil constants) are machine-verified in `test/exam_test.dart`.
-- Sources: NFPA 70 page (current edition status) and ampacity cross-check URL are kept in `lib/features/guide/guide_page.dart` and code comments. The existing code bank has mixed historical references and needs a separate current-edition audit; the Guide explicitly tells learners to verify their adopted edition.
+- Sources: NFPA 70 page (current edition status) and ampacity cross-check URL are kept in `lib/features/guide/guide_page.dart` and code comments. The Guide explicitly tells learners to verify their adopted edition.
+
+## NEC current-code audit (2026-11-30)
+
+- Current edition: 2026 NEC, effective Aug 17 2026 in Minnesota per the Department of Labor and Industry code fact sheet (https://dli.mn.gov/sites/default/files/pdf/fs-electrical-code.pdf); Colorado DORA issued a 2026 adoption bulletin the same cycle. NFPA free online viewing requires user registration, which is out of scope for the build process, so the 2026 edition text is NOT verified.
+- Action taken: all pinpoint NEC article/section numbers were removed from question refs, stems and explanations across the four code-topic banks (about 150 items); code questions now state general NEC principles and carry the ref "NEC general principle; 2026 edition text not verified". No NEC text was copied before or after.
+- Conduit fill calculator and code reference cards keep their numbers-only 2023-table provenance comments with an added 2026-not-verified note.
+- Theory banks (fundamentals, aptitude) cite the DOE handbook and original-authorship notes and were untouched.
 
 ## Local checks
 ```

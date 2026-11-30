@@ -1,5 +1,6 @@
 /// Code-lookup reference cards. Values verified against published NEC 2023
-/// tables on 2026-11-28 (Table 310.16 ampacities cross-checked at
+/// tables on 2026-11-28; the 2026 edition text is not verified (free NFPA
+/// viewing requires registration) (Table 310.16 ampacities cross-checked at
 /// cerrowire.com/ampacity-charts; NFPA edition status at
 /// nfpa.org/codes-and-standards/nfpa-70-standard-development/70).
 library;

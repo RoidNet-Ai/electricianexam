@@ -95,9 +95,9 @@ const stringsEn = <String, String>{
   'guideTopics': 'What is tested',
   'guideTopicsBody': 'This bank covers wiring protection, wiring methods, grounding, load calculations, motors, electrical theory and aptitude. Topic counts are study coverage, not official exam weights.',
   'guidePlan': 'How to use this app',
-  'guidePlanBody': 'Study one topic, review explanations and revisit mistakes. Code items include article references; fundamentals items cite their source. Check the edition required by your licensing board.',
+  'guidePlanBody': 'Study one topic, review explanations and revisit mistakes. Code items teach general NEC principles with the 2026 edition text unverified; fundamentals items cite their source. Check the edition required by your licensing board.',
   'guideEdition': 'Which NEC edition?',
-  'guideEditionBody': 'The existing code bank mixes historical NEC article references, including older Article 220 numbers. Verify every applicable rule and reference against the edition adopted for your exam. The new electrical-fundamentals items cite the DOE handbook and are not NEC rules.',
+  'guideEditionBody': 'Code questions here teach general NEC principles; pinpoint article numbers were removed in a 2026-11 audit. The current edition is the 2026 NEC (effective August 17, 2026 in Minnesota, per the state labor department fact sheet), but its text sits behind a free-registration wall, so the 2026 text is not verified in this app. Verify every rule against the edition adopted for your exam. The electrical-fundamentals items cite the DOE handbook and are not NEC rules.',
   'guideFaq': 'Common questions',
   'faq1q': 'Is this app the actual exam?',
   'faq1a': 'No. These are original practice questions written for this app. They drill the same Code concepts and calculation types, but no real exam questions are (or legally can be) included.',
@@ -112,7 +112,7 @@ const stringsEn = <String, String>{
   'faq6q': 'Do the questions cover the 2026 NEC?',
   'faq6a': 'The bank cites the 2023 edition and sticks to rules that have been stable for multiple cycles. Edition-sensitive items (like GFCI scope) are taught at their 2023 scope and the Guide tells you to confirm the adopted edition.',
   'guideDisclaimer': 'Not legal or engineering advice',
-  'guideDisclaimerBody': 'Practice questions and tools are educational. The NEC is copyrighted by NFPA; this app never reproduces its text, only original explanations with article references. Always work from your adopted Code edition and the authority having jurisdiction.',
+  'guideDisclaimerBody': 'Practice questions and tools are educational. The NEC is copyrighted by NFPA; this app never reproduces its text, only original explanations of general principles. Always work from your adopted Code edition and the authority having jurisdiction.',
   'guideSources': 'Sources',
 
   // Settings / shared
