@@ -1,6 +1,6 @@
 # Electrician Exam Prep 2027 (electricianexam)
 
-Journeyman electrician exam prep: 94 original NEC practice questions with explanations and article references, timed mock exams (25 questions / 60 min, pass at 70%), a quick NEC reference (ampacity, breakers, GFCI, grounding, box fill, burial, clearances, motor percentages), and electrical tools (voltage drop, conductor/breaker picker, dwelling load estimator). English and Arabic, fully offline, no account.
+Journeyman electrician exam prep: 94 original NEC practice questions with explanations and article references, timed mock exams (25 questions / 60 min, pass at 70%), a quick NEC reference (ampacity, breakers, GFCI, grounding, box fill, burial, clearances, motor percentages), and electrical tools (voltage drop, conductor/breaker picker, dwelling load estimator, conduit fill per NEC Ch.9 values). An Electrical Basics section in the guide covers drawing symbols, circuit reading and load checks, with a licensed-electrician disclaimer. English and Arabic, fully offline, no account.
 
 - Package: `com.roidnet.electricianexam`
 - Platforms: Android, iOS

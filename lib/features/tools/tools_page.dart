@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/exam/exam.dart';
+import '../../core/data/conduit_fill.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_store.dart';
 
@@ -159,6 +160,8 @@ class ToolsPage extends ConsumerWidget {
             const _AmpacityCard(),
             const SizedBox(height: 8),
             const _LoadCard(),
+            const SizedBox(height: 12),
+            const _ConduitFillCard(),
           ],
         ),
       ),
@@ -301,6 +304,92 @@ class _LoadCardState extends ConsumerState<_LoadCard> {
             const SizedBox(height: 4),
             Text(
               context.tr('loadNote'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                height: 1.4,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+/// Conduit fill: how many same-size conductors fit at the 40% over-two rule.
+class _ConduitFillCard extends ConsumerStatefulWidget {
+  const _ConduitFillCard();
+
+  @override
+  ConsumerState<_ConduitFillCard> createState() => _ConduitFillCardState();
+}
+
+class _ConduitFillCardState extends ConsumerState<_ConduitFillCard> {
+  String _type = conduitAreas.keys.first;
+  String _insulation = conductorAreas.keys.first;
+  String _wire = conductorAreas.values.first.keys.elementAt(1); // 12 AWG
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final s = context.s;
+    final wires = conductorAreas[_insulation]!.keys.toList();
+    if (!wires.contains(_wire)) _wire = wires.first;
+
+    Widget chips(List<String> options, String selected, void Function(String) pick) =>
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          children: [
+            for (final o in options)
+              ChoiceChip(
+                label: Text(o),
+                selected: selected == o,
+                onSelected: (_) => setState(() => pick(o)),
+              ),
+          ],
+        );
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(context.tr('cfTitle'), style: theme.textTheme.titleSmall),
+            const SizedBox(height: 8),
+            Text(context.tr('cfType'), style: theme.textTheme.bodySmall),
+            const SizedBox(height: 4),
+            chips(conduitAreas.keys.toList(), _type, (v) => _type = v),
+            const SizedBox(height: 8),
+            Text(context.tr('cfInsulation'), style: theme.textTheme.bodySmall),
+            const SizedBox(height: 4),
+            chips(conductorAreas.keys.toList(), _insulation, (v) => _insulation = v),
+            const SizedBox(height: 8),
+            Text(context.tr('cfWire'), style: theme.textTheme.bodySmall),
+            const SizedBox(height: 4),
+            chips(wires, _wire, (v) => _wire = v),
+            const Divider(height: 24),
+            Text(context.tr('cfResult'), style: theme.textTheme.bodySmall),
+            const SizedBox(height: 4),
+            for (var i = 0; i < tradeSizes.length; i++)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('${tradeSizes[i]} in'),
+                    Text(
+                      s.number(maxFillOverTwo(_type, tradeSizes[i], _insulation, _wire).toDouble()),
+                      style: theme.textTheme.titleSmall,
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 4),
+            Text(
+              context.tr('cfNote'),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
                 height: 1.4,

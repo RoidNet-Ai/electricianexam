@@ -168,4 +168,12 @@ const stringsEn = <String, String>{
   'month10': 'October',
   'month11': 'November',
   'month12': 'December',
+  'cfTitle': 'Conduit fill',
+  'cfType': 'Conduit type',
+  'cfInsulation': 'Insulation type',
+  'cfWire': 'Conductor size (AWG/kcmil)',
+  'cfResult': 'Max same-size conductors per trade size (40% fill, over 2 wires)',
+  'cfNote': 'Values restated from NEC Chapter 9 Tables 1, 4 and 5 (numbers only). One conductor may fill 53% and two conductors 31%; this card uses the over-two 40% rule. Verify with the current NEC and a licensed electrician before real work.',
+  'basicsTitle': 'Electrical basics',
+  'basicsBody': 'Common drawing symbols: a circle with two letters marks a receptacle or outlet, a dollar-sign-like S marks a switch, a triangle often marks a phone or data point, and a small square marks a junction box. Lines between symbols show circuit runs; a slash count on a run shows the number of conductors.\n\nReading a simple circuit: find the panel, follow the home run (the line back to the panel), then trace each branch from breaker to last device. Check the breaker size against the wire size and the load.\n\nLoad check, the quick way: general lighting load uses the area in square feet times the unit load, then add small-appliance and laundry circuits and the big appliances at their ratings; the Tools tab has a dwelling estimator that follows this idea.\n\nSafety: this app teaches concepts only. It has no live-panel procedures. Real electrical work must follow your local code and be done or checked by a licensed electrician.',
 };

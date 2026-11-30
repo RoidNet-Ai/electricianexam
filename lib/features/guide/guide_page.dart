@@ -17,6 +17,14 @@ class GuidePage extends StatelessWidget {
       'Ampacity chart mirroring NEC Table 310.16 (Cerrowire)',
       'https://www.cerrowire.com/ampacity-charts/',
     ),
+    (
+      'Conduit fill values restating NEC Ch.9 Tables 4/5 (Ampsizer)',
+      'https://ampsizer.app/tables/conduit-fill/',
+    ),
+    (
+      'Conduit fill chart restating NEC Ch.9 (Tradesman Math)',
+      'https://tradesmanmath.com/tables/conduit-fill-chart',
+    ),
   ];
 
   @override
@@ -80,6 +88,8 @@ class GuidePage extends StatelessWidget {
             section(context.tr('guideTopics'), [body('guideTopicsBody')]),
             const SizedBox(height: 8),
             section(context.tr('guidePlan'), [body('guidePlanBody')]),
+            const SizedBox(height: 8),
+            section(context.tr('basicsTitle'), [body('basicsBody')]),
             const SizedBox(height: 8),
             section(context.tr('guideEdition'), [body('guideEditionBody')]),
             const SizedBox(height: 8),
