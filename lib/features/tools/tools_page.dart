@@ -51,9 +51,7 @@ class ToolsPage extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            context.tr('vdAmps', {
-                              'amps': s.number(form.amps),
-                            }),
+                            context.tr('vdAmps', {'amps': s.number(form.amps)}),
                           ),
                         ),
                         Expanded(
@@ -74,9 +72,7 @@ class ToolsPage extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            context.tr('vdFeet', {
-                              'feet': s.number(form.feet),
-                            }),
+                            context.tr('vdFeet', {'feet': s.number(form.feet)}),
                           ),
                         ),
                         Expanded(
@@ -241,8 +237,7 @@ class _LoadCardState extends ConsumerState<_LoadCard> {
     // Standard method (NEC 220): lighting + 2 small appliance + laundry,
     // demand per Table 220.45, range demand per Table 220.55 column C
     // (one range to 12 kW = 8 kW; +400 W per kW over 12).
-    final general =
-        dwellingLightingVA(_sqft) + 2 * 1500 + 1500;
+    final general = dwellingLightingVA(_sqft) + 2 * 1500 + 1500;
     final demanded = dwellingDemandVA(general);
     final rangeVA = _rangeKw <= 12 ? 8000.0 : 8000 + (_rangeKw - 12) * 400;
     final totalVA = demanded + rangeVA;
@@ -316,7 +311,6 @@ class _LoadCardState extends ConsumerState<_LoadCard> {
   }
 }
 
-
 /// Conduit fill: how many same-size conductors fit at the 40% over-two rule.
 class _ConduitFillCard extends ConsumerStatefulWidget {
   const _ConduitFillCard();
@@ -337,19 +331,22 @@ class _ConduitFillCardState extends ConsumerState<_ConduitFillCard> {
     final wires = conductorAreas[_insulation]!.keys.toList();
     if (!wires.contains(_wire)) _wire = wires.first;
 
-    Widget chips(List<String> options, String selected, void Function(String) pick) =>
-        Wrap(
-          spacing: 6,
-          runSpacing: 4,
-          children: [
-            for (final o in options)
-              ChoiceChip(
-                label: Text(o),
-                selected: selected == o,
-                onSelected: (_) => setState(() => pick(o)),
-              ),
-          ],
-        );
+    Widget chips(
+      List<String> options,
+      String selected,
+      void Function(String) pick,
+    ) => Wrap(
+      spacing: 6,
+      runSpacing: 4,
+      children: [
+        for (final o in options)
+          ChoiceChip(
+            label: Text(o),
+            selected: selected == o,
+            onSelected: (_) => setState(() => pick(o)),
+          ),
+      ],
+    );
 
     return Card(
       child: Padding(
@@ -365,7 +362,11 @@ class _ConduitFillCardState extends ConsumerState<_ConduitFillCard> {
             const SizedBox(height: 8),
             Text(context.tr('cfInsulation'), style: theme.textTheme.bodySmall),
             const SizedBox(height: 4),
-            chips(conductorAreas.keys.toList(), _insulation, (v) => _insulation = v),
+            chips(
+              conductorAreas.keys.toList(),
+              _insulation,
+              (v) => _insulation = v,
+            ),
             const SizedBox(height: 8),
             Text(context.tr('cfWire'), style: theme.textTheme.bodySmall),
             const SizedBox(height: 4),
@@ -381,7 +382,14 @@ class _ConduitFillCardState extends ConsumerState<_ConduitFillCard> {
                   children: [
                     Text('${tradeSizes[i]} in'),
                     Text(
-                      s.number(maxFillOverTwo(_type, tradeSizes[i], _insulation, _wire).toDouble()),
+                      s.number(
+                        maxFillOverTwo(
+                          _type,
+                          tradeSizes[i],
+                          _insulation,
+                          _wire,
+                        ).toDouble(),
+                      ),
                       style: theme.textTheme.titleSmall,
                     ),
                   ],

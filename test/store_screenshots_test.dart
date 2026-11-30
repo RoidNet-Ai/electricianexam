@@ -74,9 +74,7 @@ void main() {
       final key = GlobalKey();
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
-            initialStateProvider.overrideWithValue(const AppState()),
-          ],
+          overrides: [initialStateProvider.overrideWithValue(const AppState())],
           child: RepaintBoundary(key: key, child: const ElectricianExamApp()),
         ),
       );

@@ -19,10 +19,12 @@ void main() {
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       final key = GlobalKey();
-      await tester.pumpWidget(ProviderScope(
-        overrides: [initialStateProvider.overrideWithValue(const AppState())],
-        child: RepaintBoundary(key: key, child: const ElectricianExamApp()),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [initialStateProvider.overrideWithValue(const AppState())],
+          child: RepaintBoundary(key: key, child: const ElectricianExamApp()),
+        ),
+      );
       await tester.pump(const Duration(seconds: 3));
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 400));
@@ -33,8 +35,11 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
       }
       expect(find.text('Electrical tools'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Conduit fill'), 300,
-          scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(
+        find.text('Conduit fill'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 400));
       }
@@ -44,7 +49,8 @@ void main() {
             key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         final image = await boundary.toImage(pixelRatio: 3);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-        File('/tmp/conduit_card.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+        File('/tmp/conduit_card.png')
+            .writeAsBytesSync(bytes!.buffer.asUint8List());
       });
     },
   );

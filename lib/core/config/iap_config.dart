@@ -10,8 +10,7 @@
 /// Without a key purchases are simply unavailable and ads show as normal.
 class IAPConfig {
   static const String proWeeklyId = 'com.roidnet.electricianexam.pro_weekly';
-  static const String proMonthlyId =
-      'com.roidnet.electricianexam.pro_monthly';
+  static const String proMonthlyId = 'com.roidnet.electricianexam.pro_monthly';
   static const String proYearlyId = 'com.roidnet.electricianexam.pro_yearly';
   static const String proLifetimeId =
       'com.roidnet.electricianexam.pro_lifetime';

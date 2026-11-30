@@ -57,10 +57,7 @@ class MockPage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 16),
-            Text(
-              context.tr('mockHistory'),
-              style: theme.textTheme.titleSmall,
-            ),
+            Text(context.tr('mockHistory'), style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             if (mocks.isEmpty)
               Card(
@@ -111,9 +108,9 @@ class MockExamPage extends ConsumerStatefulWidget {
 }
 
 class _MockExamPageState extends ConsumerState<MockExamPage> {
-  late final List<Question> _qs = (List.of(allQuestions)..shuffle())
-      .take(mockCount)
-      .toList();
+  late final List<Question> _qs = (List.of(
+    allQuestions,
+  )..shuffle()).take(mockCount).toList();
   final _answers = <int, int>{}; // question index -> picked option
   int _index = 0;
   int _secondsLeft = mockMinutes * 60;
@@ -186,9 +183,7 @@ class _MockExamPageState extends ConsumerState<MockExamPage> {
             'pct': '${pct.round()}',
           }),
         )
-        ..writeln(
-          s.t(mockPassed(pct) ? 'mockPassed' : 'mockFailed'),
-        );
+        ..writeln(s.t(mockPassed(pct) ? 'mockPassed' : 'mockFailed'));
       return Scaffold(
         appBar: AppBar(title: Text(context.tr('mockResultTitle'))),
         body: SafeArea(

@@ -24,10 +24,16 @@ void main() {
       final q = rawBank[i];
       final laid = allQuestions[i];
       expect(laid.id, q.id);
-      expect(laid.optionsEn[laid.answer], q.optionsEn[q.answer],
-          reason: '${q.id} en');
-      expect(laid.optionsAr[laid.answer], q.optionsAr[q.answer],
-          reason: '${q.id} ar');
+      expect(
+        laid.optionsEn[laid.answer],
+        q.optionsEn[q.answer],
+        reason: '${q.id} en',
+      );
+      expect(
+        laid.optionsAr[laid.answer],
+        q.optionsAr[q.answer],
+        reason: '${q.id} ar',
+      );
       for (var c = 0; c < q.optionsEn.length; c++) {
         final j = laid.optionsEn.indexOf(q.optionsEn[c]);
         expect(j, isNonNegative, reason: '${q.id} option $c');

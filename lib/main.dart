@@ -6,8 +6,6 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart' show FlutterError, PlatformDispatcher;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -46,7 +44,8 @@ Future<void> _startMonetisation() async {
     await MobileAds.instance.updateRequestConfiguration(
       RequestConfiguration(
         maxAdContentRating: AdConfig.maxAdContentRating,
-        ageRestrictedTreatment: AgeRestrictedTreatment.unspecified, // general audience, no child/teen treatment
+        ageRestrictedTreatment: AgeRestrictedTreatment
+            .unspecified, // general audience, no child/teen treatment
       ),
     );
     await MobileAds.instance.initialize();
@@ -58,19 +57,6 @@ Future<void> _startMonetisation() async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Firebase (analytics + crashlytics). Config files ship in the repo.
-  try {
-    await Firebase.initializeApp();
-    FlutterError.onError =
-        FirebaseCrashlytics.instance.recordFlutterFatalError;
-    PlatformDispatcher.instance.onError = (error, stack) {
-      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-      return true;
-    };
-  } catch (e) {
-    debugPrint('Firebase init skipped: $e');
-  }
 
   final initial = await loadInitialState();
   // Smart review prompt: 2nd open, 3 s after launch.

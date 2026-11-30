@@ -171,7 +171,9 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  pct >= 70 ? Icons.emoji_events_outlined : Icons.replay_rounded,
+                  pct >= 70
+                      ? Icons.emoji_events_outlined
+                      : Icons.replay_rounded,
                   size: 56,
                   color: theme.colorScheme.primary,
                 ),

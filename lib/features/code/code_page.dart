@@ -19,10 +19,7 @@ class _CodePageState extends State<CodePage> {
     final theme = Theme.of(context);
     final code = context.s.code;
     final q = _query.trim().toLowerCase();
-    final cards = [
-      ampacityCard,
-      ...codeCards,
-    ].where((c) {
+    final cards = [ampacityCard, ...codeCards].where((c) {
       if (q.isEmpty) return true;
       return c.titleEn.toLowerCase().contains(q) ||
           c.ref.toLowerCase().contains(q) ||
@@ -77,12 +74,7 @@ class _CodePageState extends State<CodePage> {
                         children: [
                           for (final row in card.rows(code))
                             Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                16,
-                                4,
-                                16,
-                                4,
-                              ),
+                              padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [

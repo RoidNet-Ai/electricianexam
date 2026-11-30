@@ -83,7 +83,10 @@ const codeCards = <CodeCard>[
       ('15-100 A', '15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100'),
       ('110-200 A', '110, 125, 150, 175, 200'),
       ('225-800 A', '225, 250, 300, 350, 400, 450, 500, 600, 700, 800'),
-      ('Round-up rule', 'Next size up allowed when 240.4(B) conditions are met'),
+      (
+        'Round-up rule',
+        'Next size up allowed when 240.4(B) conditions are met',
+      ),
     ],
     rowsAr: [
       ('15-100 أمبير', '15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100'),
@@ -116,12 +119,24 @@ const codeCards = <CodeCard>[
     titleAr: 'مواقع GFCI في المساكن',
     ref: 'NEC 210.8(A)',
     rowsEn: [
-      ('Required', 'Bathrooms, garages & accessory buildings, outdoors, crawl spaces, basements, kitchens, sinks within 6 ft, boathouses, laundry areas, bathtub/shower areas'),
-      ('Not required', 'Bedrooms, living rooms, hallways (AFCI instead, 210.12)'),
+      (
+        'Required',
+        'Bathrooms, garages & accessory buildings, outdoors, crawl spaces, basements, kitchens, sinks within 6 ft, boathouses, laundry areas, bathtub/shower areas',
+      ),
+      (
+        'Not required',
+        'Bedrooms, living rooms, hallways (AFCI instead, 210.12)',
+      ),
     ],
     rowsAr: [
-      ('مطلوب', 'الحمامات، الكراجات والملحقات، الخارج، الفراغات السفلية، الأقبية، المطابخ، المغاسل ضمن 6 أقدام، مرائب القوارب، مناطق الغسيل، مناطق أحواض الاستحمام'),
-      ('غير مطلوب', 'غرف النوم والمعيشة والممرات (تحتاج AFCI بدلًا منها، 210.12)'),
+      (
+        'مطلوب',
+        'الحمامات، الكراجات والملحقات، الخارج، الفراغات السفلية، الأقبية، المطابخ، المغاسل ضمن 6 أقدام، مرائب القوارب، مناطق الغسيل، مناطق أحواض الاستحمام',
+      ),
+      (
+        'غير مطلوب',
+        'غرف النوم والمعيشة والممرات (تحتاج AFCI بدلًا منها، 210.12)',
+      ),
     ],
   ),
   CodeCard(
@@ -155,7 +170,10 @@ const codeCards = <CodeCard>[
       ('Service 1 AWG or smaller Cu', '6 AWG Cu'),
       ('Service 2/0-3/0 AWG Cu', '4 AWG Cu'),
       ('Service over 3/0 to 350 kcmil Cu', '2 AWG Cu'),
-      ('Rod/pipe/plate electrode only', 'Never larger than 6 AWG Cu (250.66(A))'),
+      (
+        'Rod/pipe/plate electrode only',
+        'Never larger than 6 AWG Cu (250.66(A))',
+      ),
     ],
     rowsAr: [
       ('خدمة 1 AWG نحاس أو أصغر', 'نحاس 6 AWG'),
@@ -175,7 +193,10 @@ const codeCards = <CodeCard>[
       ('10 AWG', '2.50 cu in'),
       ('8 AWG', '3.00 cu in'),
       ('6 AWG', '5.00 cu in'),
-      ('Counting', 'All grounds = 1 allowance; clamps = 1; each device yoke = 2'),
+      (
+        'Counting',
+        'All grounds = 1 allowance; clamps = 1; each device yoke = 2',
+      ),
     ],
     rowsAr: [
       ('14 AWG', '2.00 بوصة مكعبة'),

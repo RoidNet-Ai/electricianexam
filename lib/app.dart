@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/l10n/strings.dart';
-import 'core/services/app_update_service.dart';
 import 'core/state/app_store.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/ad_slot.dart';
@@ -32,14 +31,10 @@ final _router = GoRouter(
           ],
         ),
         StatefulShellBranch(
-          routes: [
-            GoRoute(path: '/mock', builder: (_, _) => const MockPage()),
-          ],
+          routes: [GoRoute(path: '/mock', builder: (_, _) => const MockPage())],
         ),
         StatefulShellBranch(
-          routes: [
-            GoRoute(path: '/code', builder: (_, _) => const CodePage()),
-          ],
+          routes: [GoRoute(path: '/code', builder: (_, _) => const CodePage())],
         ),
         StatefulShellBranch(
           routes: [
@@ -53,10 +48,7 @@ final _router = GoRouter(
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(
-              path: '/settings',
-              builder: (_, _) => const SettingsPage(),
-            ),
+            GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
           ],
         ),
       ],
@@ -119,9 +111,7 @@ class _ShellState extends ConsumerState<_Shell> {
   void initState() {
     super.initState();
     // Remote update check runs on the mounted home screen, never in Splash.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) AppUpdateService.instance.checkForUpdates(context);
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {});
   }
 
   @override

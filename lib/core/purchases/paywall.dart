@@ -17,12 +17,7 @@ Future<void> showPaywall(BuildContext context) async {
   );
 }
 
-const _planKeys = [
-  'planWeekly',
-  'planMonthly',
-  'planYearly',
-  'planLifetime',
-];
+const _planKeys = ['planWeekly', 'planMonthly', 'planYearly', 'planLifetime'];
 
 class _Paywall extends StatefulWidget {
   const _Paywall({required this.packages});
@@ -49,8 +44,10 @@ class _PaywallState extends State<_Paywall> {
     widget.packages.lifetime,
   ];
 
-  List<int> get _available =>
-      [for (var i = 0; i < _plans.length; i++) if (_plans[i] != null) i];
+  List<int> get _available => [
+    for (var i = 0; i < _plans.length; i++)
+      if (_plans[i] != null) i,
+  ];
 
   @override
   void initState() {
@@ -136,9 +133,10 @@ class _PaywallState extends State<_Paywall> {
                     : Text(
                         p == null
                             ? context.tr('storeUnavailable')
-                            : context.tr(_selected == 3 ? 'proBuy' : 'proSubscribe', {
-                                'price': p.storeProduct.priceString,
-                              }),
+                            : context.tr(
+                                _selected == 3 ? 'proBuy' : 'proSubscribe',
+                                {'price': p.storeProduct.priceString},
+                              ),
                       ),
               ),
             ),

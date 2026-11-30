@@ -33,14 +33,17 @@ void main() {
       }
     });
 
-    test('no duplicate stems and no near-identical options within a question', () {
-      final stems = allQuestions.map((q) => q.stemEn.toLowerCase()).toSet();
-      expect(stems.length, allQuestions.length);
-      for (final q in allQuestions) {
-        final opts = q.optionsEn.map((o) => o.toLowerCase().trim()).toSet();
-        expect(opts.length, 4, reason: '${q.id} has duplicate options');
-      }
-    });
+    test(
+      'no duplicate stems and no near-identical options within a question',
+      () {
+        final stems = allQuestions.map((q) => q.stemEn.toLowerCase()).toSet();
+        expect(stems.length, allQuestions.length);
+        for (final q in allQuestions) {
+          final opts = q.optionsEn.map((o) => o.toLowerCase().trim()).toSet();
+          expect(opts.length, 4, reason: '${q.id} has duplicate options');
+        }
+      },
+    );
 
     test('all-correct answer position varies (no key pattern)', () {
       final counts = <int, int>{};
@@ -102,11 +105,7 @@ void main() {
     test('voltage drop matches hand computation', () {
       // 20 A, 100 ft one-way, 12 AWG Cu (CM 6530), single phase:
       // VD = 2 * 12.9 * 100 * 20 / 6530 = 7.90 V
-      final vd = voltageDropSinglePhase(
-        amps: 20,
-        oneWayFeet: 100,
-        size: '12',
-      );
+      final vd = voltageDropSinglePhase(amps: 20, oneWayFeet: 100, size: '12');
       expect(vd, closeTo(7.902, 0.01));
       // 7.90 V on 120 V = 6.6% -> over the 3% recommendation.
       expect(vd / 120 * 100, greaterThan(3));
