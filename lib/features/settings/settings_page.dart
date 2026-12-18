@@ -123,8 +123,9 @@ class SettingsPage extends ConsumerWidget {
             header(context.tr('sectionSupport')),
             ValueListenableBuilder<bool>(
               valueListenable: PurchaseService.instance.isPro,
-              builder: (context, pro, _) => pro
-                  ? const SizedBox.shrink()
+              builder: (context, pro, _) =>
+                  pro || !PurchaseService.instance.available
+                      ? const SizedBox.shrink()
                   : Column(
                       children: [
                         ListTile(

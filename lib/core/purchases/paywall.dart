@@ -6,6 +6,9 @@ import 'purchase_service.dart';
 
 /// Bottom sheet that offers "Pro" once, priced from the store.
 Future<void> showPaywall(BuildContext context) async {
+  // No key, no store: never open a sheet that can only say the store is
+  // unavailable. This app has no RevenueCat project behind its paywall yet.
+  if (!PurchaseService.instance.available) return;
   final svc = PurchaseService.instance;
   final packages = await svc.proPackages();
   if (!context.mounted) return;
