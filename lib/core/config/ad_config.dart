@@ -9,7 +9,7 @@ import 'package:flutter/foundation.dart';
 /// ids. The AdMob app ids live in the Android manifest placeholders
 /// (android/app/build.gradle.kts) and ios/Flutter/*.xcconfig.
 class AdConfig {
-  static const bool adsEnabled = true;
+  static bool get adsEnabled => isConfigured;
 
   // Real banner unit ids are passed at build time with
   // --dart-define=ADMOB_BANNER_ANDROID=... and ADMOB_BANNER_IOS=...
@@ -23,20 +23,11 @@ class AdConfig {
     defaultValue: '',
   );
 
-  // Google sample banner ids (public, for testing).
-  static const String _bannerAndroidTest =
-      'ca-app-pub-3940256099942544/6300978111';
-  static const String _bannerIosTest = 'ca-app-pub-3940256099942544/2934735716';
-
   static String get bannerUnitId {
     if (Platform.isIOS) {
-      return kReleaseMode && _bannerIosReal.isNotEmpty
-          ? _bannerIosReal
-          : _bannerIosTest;
+      return _bannerIosReal;
     }
-    return kReleaseMode && _bannerAndroidReal.isNotEmpty
-        ? _bannerAndroidReal
-        : _bannerAndroidTest;
+    return _bannerAndroidReal;
   }
 
   static const String maxAdContentRating = 'G';

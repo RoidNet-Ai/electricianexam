@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'app.dart';
@@ -20,14 +19,7 @@ Future<void> _startMonetisation() async {
     if (PurchaseService.instance.isPro.value) return; // no ads, no consent
     // ATT first (iOS): delayed past first frame per store policy, no-op elsewhere.
     await Future<void>.delayed(const Duration(milliseconds: 1200));
-    try {
-      if (await AppTrackingTransparency.trackingAuthorizationStatus ==
-          TrackingStatus.notDetermined) {
-        await AppTrackingTransparency.requestTrackingAuthorization();
-      }
-    } catch (_) {
-      // ATT unsupported on this platform; ads continue without it.
-    }
+
     // UMP consent comes first; ads only start when consent allows.
     final completer = Completer<void>();
     ConsentInformation.instance.requestConsentInfoUpdate(

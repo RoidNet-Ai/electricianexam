@@ -55,12 +55,12 @@ android {
     buildTypes {
         debug {
             // Google sample AdMob app id: never serve real ads in debug builds.
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+            manifestPlaceholders["admobAppId"] = ""
         }
         release {
             // Real AdMob app id comes from -PadmobAppId=... (CI); until then the sample id keeps release builds safe.
             manifestPlaceholders["admobAppId"] =
-                (project.findProperty("admobAppId") as String?) ?: "ca-app-pub-3940256099942544~3347511713"
+                (project.findProperty("admobAppId") as String?) ?: ""
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
