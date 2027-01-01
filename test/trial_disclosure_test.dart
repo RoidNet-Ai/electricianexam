@@ -42,10 +42,10 @@ void main() {
     expect(stringsAr['proTrialDisclosure'], contains('الإلغاء'));
     expect(stringsAr['proTrialDisclosure'], contains('انتهاء التجربة'));
     // Plain (no-trial) text must not promise a trial.
-    expect(stringsEn['proSubscribeDisclosure'].toLowerCase(),
+    expect(stringsEn['proSubscribeDisclosure']!.toLowerCase(),
         isNot(contains('trial')));
     expect(stringsAr['proSubscribeDisclosure'], isNot(contains('تجربة')));
-    expect(stringsEn['proLifetimeDisclosure'].toLowerCase(),
+    expect(stringsEn['proLifetimeDisclosure']!.toLowerCase(),
         isNot(contains('trial')));
     expect(stringsAr['proLifetimeDisclosure'], isNot(contains('تجربة')));
   });
