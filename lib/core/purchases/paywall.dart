@@ -22,6 +22,42 @@ Future<void> showPaywall(BuildContext context) async {
 
 const _planKeys = ['planWeekly', 'planMonthly', 'planYearly', 'planLifetime'];
 
+/// Free-trial length in days for the selected plan, or null when the store
+/// product itself carries no trial.
+///
+/// Trial rule: yearly 7 days, monthly 3 days, weekly and lifetime none.
+/// The text is shown only when the product actually carries a trial, never
+/// from the plan name alone: Google Play exposes the trial as the default
+/// subscription option's free pricing phase, Apple as a zero-price
+/// introductory offer. Weekly/lifetime never show trial text.
+int? trialDaysForPlan(int planIndex, Package? package) {
+  if (package == null || (planIndex != 1 && planIndex != 2)) return null;
+  final product = package.storeProduct;
+  final freePhase = product.defaultOption?.freePhase;
+  final freePeriod = freePhase?.billingPeriod;
+  if (freePhase != null && freePeriod != null) {
+    final days = _periodDays(freePeriod.value, freePeriod.unit);
+    if (days != null && days > 0) return days;
+  }
+  final intro = product.introductoryPrice;
+  if (intro != null && intro.price == 0) {
+    final days = _periodDays(
+      intro.periodNumberOfUnits * intro.cycles,
+      intro.periodUnit,
+    );
+    if (days != null && days > 0) return days;
+  }
+  return null;
+}
+
+int? _periodDays(int units, PeriodUnit unit) => switch (unit) {
+  PeriodUnit.day => units,
+  PeriodUnit.week => units * 7,
+  PeriodUnit.month => units * 30,
+  PeriodUnit.year => units * 365,
+  _ => null,
+};
+
 class _Paywall extends StatefulWidget {
   const _Paywall({required this.packages});
   final ({
@@ -86,6 +122,7 @@ class _PaywallState extends State<_Paywall> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final p = _selectedPackage;
+    final trialDays = trialDaysForPlan(_selected, p);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
@@ -136,6 +173,10 @@ class _PaywallState extends State<_Paywall> {
                     : Text(
                         p == null
                             ? context.tr('storeUnavailable')
+                            : trialDays != null
+                            ? context.tr('proStartTrial', {
+                                'days': '$trialDays',
+                              })
                             : context.tr(
                                 _selected == 3 ? 'proBuy' : 'proSubscribe',
                                 {'price': p.storeProduct.priceString},
@@ -143,6 +184,27 @@ class _PaywallState extends State<_Paywall> {
                       ),
               ),
             ),
+            if (p != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                trialDays != null
+                    ? context.tr('proTrialDisclosure', {
+                        'days': '$trialDays',
+                        'price': p.storeProduct.priceString,
+                      })
+                    : _selected == 3
+                    ? context.tr('proLifetimeDisclosure', {
+                        'price': p.storeProduct.priceString,
+                      })
+                    : context.tr('proSubscribeDisclosure', {
+                        'price': p.storeProduct.priceString,
+                      }),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
             TextButton(
               onPressed: _busy ? null : _restore,
               child: Text(context.tr('restorePurchases')),
