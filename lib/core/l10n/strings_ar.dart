@@ -148,6 +148,18 @@ const stringsAr = <String, String>{
   'proTitle': 'النسخة الاحترافية',
   'proBody': 'أزل الإعلانات وشارك نتائجك نصًا وادعم التطوير.',
   'removeAds': 'إزالة الإعلانات',
+  'planWeekly': 'أسبوعي',
+  'planMonthly': 'شهري',
+  'planYearly': 'سنوي',
+  'planLifetime': 'مدى الحياة',
+  'proSubscribe': 'اشترك مقابل {price}',
+  'proBuy': 'اشترِ مقابل {price}',
+  'proStartTrial': 'ابدأ {days} أيام مجانًا',
+  'proTrialDisclosure':
+      'تجربة مجانية لمدة {days} أيام، ثم {price}. يتجدد الاشتراك تلقائيًا ما لم تلغِ قبل انتهاء التجربة. يمكنك الإلغاء في أي وقت قبل انتهاء التجربة حتى لا تدفع.',
+  'proSubscribeDisclosure':
+      '{price}. يتجدد الاشتراك تلقائيًا. يمكنك الإلغاء في أي وقت.',
+  'proLifetimeDisclosure': 'دفع مرة واحدة {price}. لا يوجد اشتراك.',
   'restorePurchases': 'استعادة المشتريات',
   'restoreDone': 'استُعيدت المشتريات',
   'restoreNone': 'لا مشتريات موجودة',
