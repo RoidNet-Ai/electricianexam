@@ -149,6 +149,18 @@ const stringsEn = <String, String>{
   'proTitle': 'Go Pro',
   'proBody': 'Remove ads, share your results as text, and support development.',
   'removeAds': 'Remove ads',
+  'planWeekly': 'Weekly',
+  'planMonthly': 'Monthly',
+  'planYearly': 'Yearly',
+  'planLifetime': 'Lifetime',
+  'proSubscribe': 'Subscribe for {price}',
+  'proBuy': 'Buy for {price}',
+  'proStartTrial': 'Start {days}-day free trial',
+  'proTrialDisclosure':
+      '{days}-day free trial, then {price}. The subscription auto-renews unless you cancel before the trial ends. Cancel anytime before the trial ends to avoid being charged.',
+  'proSubscribeDisclosure':
+      '{price}. The subscription auto-renews. Cancel anytime.',
+  'proLifetimeDisclosure': 'One-time payment of {price}. No subscription.',
   'restorePurchases': 'Restore purchases',
   'restoreDone': 'Purchases restored',
   'restoreNone': 'No purchases found',
